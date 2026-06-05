@@ -1,0 +1,192 @@
+/* style.css — boggle solver UI */
+
+:root {
+  --bg: #0f1117;
+  --panel: #1a1d27;
+  --panel-edge: #2a2f3d;
+  --accent: #7c93ff;
+  --accent-2: #9dffd0;
+  --text: #e6e9f2;
+  --muted: #8b91a3;
+  --bad: #ff6b8a;
+  --ok: #9dffd0;
+  --tile: #2a2f3d;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+header, main, footer {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+header { padding-top: 36px; }
+header h1 {
+  font-size: 28px;
+  margin: 0 0 6px;
+  letter-spacing: -0.02em;
+}
+header .tagline {
+  color: var(--muted);
+  margin: 0;
+  font-size: 14px;
+}
+
+#drop-zone {
+  margin-top: 20px;
+  padding: 48px 24px;
+  background: var(--panel);
+  border: 2px dashed var(--panel-edge);
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, transform .1s ease;
+  user-select: none;
+}
+#drop-zone:hover, #drop-zone:focus { border-color: var(--accent); outline: none; }
+#drop-zone.hover {
+  border-color: var(--accent);
+  background: #20253a;
+  transform: scale(1.005);
+}
+#drop-zone .primary {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 600;
+}
+#drop-zone .secondary {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+kbd {
+  font-family: var(--mono);
+  background: #2a2f3d;
+  border: 1px solid #353b4d;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 12px;
+}
+
+#status {
+  margin: 18px 0 4px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+#status[data-kind="ok"]  { color: var(--ok); }
+#status[data-kind="err"] { color: var(--bad); }
+
+.hidden { display: none; }
+
+#grid-preview {
+  margin-top: 12px;
+  padding: 16px;
+  background: var(--panel);
+  border-radius: 10px;
+  display: inline-block;
+}
+table.grid {
+  border-collapse: separate;
+  border-spacing: 6px;
+}
+table.grid td.cell {
+  width: 44px;
+  height: 44px;
+  background: var(--tile);
+  color: white;
+  text-align: center;
+  vertical-align: middle;
+  font-weight: 700;
+  font-size: 20px;
+  border-radius: 8px;
+  font-family: var(--mono);
+  outline: none;
+  cursor: text;
+}
+table.grid td.cell:focus { box-shadow: 0 0 0 2px var(--accent); }
+table.grid td.cell.bad   { color: var(--bad); }
+#grid-preview .hint {
+  margin: 12px 0 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+#grid-preview button {
+  background: var(--accent);
+  color: #11141d;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#grid-preview button:hover { filter: brightness(1.08); }
+
+#summary {
+  margin: 28px 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent-2);
+}
+
+#results { padding-bottom: 60px; }
+#results .len-block {
+  margin: 20px 0;
+}
+#results h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+#results ul.long {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 4px 16px;
+}
+#results ul.long li {
+  font-family: var(--mono);
+  font-size: 14px;
+  padding: 3px 0;
+}
+#results ul.long strong {
+  color: white;
+}
+#results ul.long .arrows {
+  color: var(--muted);
+  margin-left: 6px;
+}
+
+#results .short {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.7;
+}
+#results .short .word {
+  white-space: nowrap;
+}
+
+footer {
+  color: var(--muted);
+  font-size: 12px;
+  border-top: 1px solid var(--panel-edge);
+  margin-top: 32px;
+}
+footer p { margin: 0; }

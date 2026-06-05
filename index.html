@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Boggle Solver</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Boggle Solver</h1>
+    <p class="tagline">Drop a screenshot, get the word list. Runs entirely in your browser — no server, no tokens.</p>
+  </header>
+
+  <main>
+    <div id="drop-zone" tabindex="0" aria-label="Drop, paste, or click to upload an image">
+      <p class="primary">Drag &amp; drop a screenshot</p>
+      <p class="secondary">or press <kbd>⌘</kbd>+<kbd>V</kbd> to paste · or click to pick a file</p>
+      <input type="file" id="file-input" accept="image/*" hidden>
+    </div>
+
+    <p id="status" data-kind="info">Initialising…</p>
+    <div id="grid-preview" class="hidden"></div>
+
+    <h2 id="summary"></h2>
+    <div id="results"></div>
+  </main>
+
+  <footer>
+    <p>Dictionary: ENABLE1 ∩ top-50k frequency · OCR: Tesseract.js v5 · Path: 8-direction DFS</p>
+  </footer>
+
+  <!-- Vendor: Tesseract.js (loads worker.min.js + WASM + traineddata from vendor/) -->
+  <script src="vendor/tesseract.min.js"></script>
+
+  <!-- App modules (plain globals on window.Boggle) -->
+  <script src="templates.js"></script>
+  <script src="solver.js"></script>
+  <script src="dict.js"></script>
+  <script src="grid.js"></script>
+  <script src="match.js"></script>
+  <script src="ocr.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
